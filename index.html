@@ -16,7 +16,7 @@ header p{color:var(--mut);max-width:520px;margin:12px auto 10px}
 i{font-style:normal}.hv:hover i{display:none}.hv:hover:after{content:attr(data-h)}
 @media (hover:none){.hv i{display:none}.hv:after{content:attr(data-h)}}
 .wh{--s:min(78vw,300px);aspect-ratio:1;width:var(--s);border-radius:50%;margin:18px auto;position:relative;border:8px solid var(--card);box-shadow:0 10px 40px #9a6f5566;transition:transform 4s cubic-bezier(.1,.8,.1,1)}
-.wh span{position:absolute;left:50%;top:50%;width:0;height:0;font-size:calc(var(--s)*var(--f,.1));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.wh span .dd{flex:none}.wh span{position:absolute;left:50%;top:50%;width:0;height:0;font-size:calc(var(--s)*var(--f,.1));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
 .modal .wh{--s:min(70vw,260px)}.modal .wh.big{--s:min(80vw,330px)}
 .pw{position:relative;display:inline-block}.pin{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:2rem;z-index:2;filter:drop-shadow(0 2px 3px #0005)}
 .dd{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
@@ -57,7 +57,7 @@ textarea,select{width:100%;padding:12px 16px;border-radius:18px;border:2px solid
 </style></head><body>
 <header><h1>Ideen gegen Langeweile</h1><p>Dreh am Glücksrad, wenn du dich nicht entscheiden kannst, oder such dir unten selbst eine Zahl aus.</p>
 <div class="pw"><div class="pin">🔻</div><div class="wh" id="w"></div></div><br><button class="btn" onclick="spin()">Drehen!</button></header>
-<div class="bar" id="ub"></div><nav id="nav"></nav><div class="bar" id="ft"></div><main id="m"></main>
+<nav id="nav"></nav><div class="bar" id="ft"></div><main id="m"></main>
 <main id="fwh" style="text-align:center"><h2 style="justify-content:center">🎡 Mein eigenes Glücksrad</h2><p style="color:var(--mut)">Schreib deine Möglichkeiten rein, zum Beispiel fünf Häkelideen, und lass das Rad entscheiden. Wenn du die Seite schließt, ist es wieder leer, außer du speicherst es.</p><input id="fi" placeholder="Möglichkeit eintippen …" maxlength="60" onkeydown="if(event.key=='Enter')fa()" style="max-width:420px"><br><button class="btn" onclick="fa()">➕ Hinzufügen</button><div id="fo"></div></main><footer>♡ made with love ♡</footer>
 <div id="wr" onclick="if(event.target===this)cl()"><div class="modal" id="md"></div></div>
 <script>
@@ -131,9 +131,9 @@ function mt(el,it,cols){const n=it.length,f=n<=6?.055:n<=12?.045:.036;el.style.b
 function render(){
 CS=CATS.concat(ST.cats.map((c,i)=>({n:c.n,c:PAL[(i+2)%PAL.length],e:DS})));build();
 const vis=a=>(!fm||mo(a).includes(fm))&&(!fw||wf(a).includes(fw));
-$('ub').innerHTML='<button class="chip" onclick="bk()">💾 Sicherung</button>';
+
 const chip=(x,k)=>`<button class="chip${(k=='fm'?fm:fw)==x[0]?' on':''}" onclick="sf('${k}','${x[0]}')">${x[1]}</button>`;
-$('ft').innerHTML='<span>Stimmung:</span>'+MO.map(x=>chip(x,'fm')).join('')+'<span>Wetter:</span>'+WE.map(x=>chip(x,'fw')).join('')+'<button class="chip" onclick="ne()">➕ Eigene Idee</button>';
+$('ft').innerHTML='<span>Stimmung:</span>'+MO.map(x=>chip(x,'fm')).join('')+'<span>Wetter:</span>'+WE.map(x=>chip(x,'fw')).join('')+'<div style="flex-basis:100%;height:4px"></div><button class="btn" onclick="ne()">➕ Eigene Idee</button>';
 nav.innerHTML=`<button data-f="" class="${curF?'':'on'}">Alle</button><button data-f="♥" class="${curF=='♥'?'on':''}" style="--c:#c4838b">❤️ Favoriten</button>`+CS.map(c=>`<button data-f="${c.n}" class="${curF==c.n?'on':''}" style="--c:${c.c}">${c.e} ${c.n}</button>`).join('');
 const card=a=>`<div class="card${first?'':' in'}${ST.done.includes(id(a))?' dn':''}" style="--c:${a.c}" onclick="op(${a.n})"><span class="hrt" onclick="event.stopPropagation();tf(${a.n})">${isF(a)?'♥':'♡'}</span>${a.n}</div>`;
 const grid=(l,t)=>l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<p style="color:var(--mut)">${t}</p>`;
@@ -161,9 +161,6 @@ function sn(){const er=$('er'),t=$('nt').value.trim();let c=$('nc').value;if(!t)
 if(c=='+'){c=$('nn').value.replace(/[<>"&']/g,'').trim();if(!c)return er.textContent='Bitte gib einen Namen für die Kategorie ein.';if(CS.some(x=>x.n.toLowerCase()==c.toLowerCase()))return er.textContent='Diese Kategorie gibt es schon.';ST.cats.push({n:c})}
 const l=[];$('nl').value.split('\n').forEach(s=>{s=s.trim();if(!s)return;const p=s.split('|'),u=p.pop().trim().replace(/["'<>\s]/g,'');if(/^https?:\/\//i.test(u))l.push(['🔗 '+esc(p.join('|').trim()||'Link'),u])});
 ST.ideas.push({id:'u'+Date.now(),t:esc(t),cat:c,m:$('nm').value,wx:$('nw').value,l});save();cl();render()}
-function bk(){md.style.setProperty('--c','#9a6f55');md.innerHTML=`<h3>💾 Sicherung</h3><p style="color:var(--mut);font-size:.9rem">Deine Daten liegen nur in diesem Browser. Kopiere den Code und füge ihn auf einem anderen Gerät ein, oder speichere ihn als Backup.</p><textarea id="bx" rows="4" readonly onclick="this.select()">${btoa(unescape(encodeURIComponent(JSON.stringify({u:U,s:ST}))))}</textarea><button class="btn" onclick="cp()">📋 Kopieren</button><h3>Code einfügen</h3><textarea id="bi" rows="3" placeholder="Code hier einfügen"></textarea><div id="er" style="color:#c85a54"></div><button class="btn" onclick="im()">📥 Laden</button><br><button class="btn x" onclick="cl()">Schließen</button>`;wr.classList.add('open')}
-function cp(){const t=$('bx');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}}
-function im(){try{const d=JSON.parse(decodeURIComponent(escape(atob($('bi').value.trim()))));if(!d.s)throw 0;if(!confirm('Deine aktuellen Daten werden durch die gesicherten ersetzt. Fortfahren?'))return;ST=Object.assign(DF(),d.s);TOP=ST.topics;save();cl();render();fr()}catch(e){$('er').textContent='Der Code ist ungültig.'}}
 let FW=[];
 function fr(){const n=FW.length;$('fo').innerHTML=(n?`<ol class="tl" style="display:inline-block;text-align:left">${FW.map((x,i)=>`<li>${x} <span class="pk" onclick="fx(${i})">✕</span></li>`).join('')}</ol>`:'')+(n>1?`<br><div class="pw"><div class="pin">🔻</div><div class="wh" id="fwl" style="--s:min(90vw,380px)"></div></div><br><button class="btn" onclick="fs()">Drehen!</button><button class="btn x" onclick="fv()">💾 Speichern</button><button class="btn x" onclick="FW=[];fr()">Leeren</button><div id="fres"></div>`:n?'<p style="color:var(--mut)">Trag mindestens zwei Möglichkeiten ein.</p>':'');if(n>1)mt($('fwl'),FW,PAL)}
 function fa(){const v=$('fi').value.trim();if(v&&FW.length<30){FW.push(esc(v));$('fi').value='';fr()}$('fi').focus()}
