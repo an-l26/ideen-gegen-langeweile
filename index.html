@@ -54,12 +54,34 @@ select,textarea{width:100%;padding:12px 16px;border-radius:18px;border:2px solid
 .chip:hover,.chip.on{background:#9a6f55;color:#fff;transform:scale(1.07)}
 textarea,select{width:100%;padding:12px 16px;border-radius:18px;border:2px solid var(--c);background:var(--card);color:var(--tx);font:1rem Georgia,serif;margin:6px 0}
 .lb{text-align:left;color:var(--mut);font-size:.8rem;margin-top:8px}
+
+.modal{position:relative}
+.cam,.gal{position:absolute;top:14px;width:44px;height:44px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 14px #0002;z-index:3;transition:.2s}
+.cam{right:14px}.gal{left:14px}.cam:hover,.gal:hover{transform:scale(1.12)}
+.cl{position:absolute;inset:0;display:grid;gap:2px;border-radius:inherit;overflow:hidden}
+.cl img{width:100%;height:100%;object-fit:cover;display:block;min-height:0;min-width:0}
+.cl.c1{grid-template:1fr/1fr}.cl.c2{grid-template:1fr/1fr 1fr}.cl.c3,.cl.c4{grid-template:1fr 1fr/1fr 1fr}.cl.c3 img:first-child{grid-row:span 2}
+.card.ph{color:#fff;text-shadow:0 1px 6px #0009;overflow:hidden}.card.ph:after{content:"";position:absolute;inset:0;background:#0003;border-radius:inherit}
+.card.in.dn.ph{opacity:1}.nm{position:relative;z-index:2;font-weight:inherit}.hrt{z-index:2}
+#pc{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;padding:env(safe-area-inset-top,0px) 10px env(safe-area-inset-bottom,0px)}#pc.open{display:flex}
+.ph-h{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;font-size:1.2rem}
+#pg{flex:1;display:flex;flex-direction:column;gap:3px;min-height:0;padding-bottom:10px}
+.pr{flex:1;display:flex;gap:3px;min-height:0}.pt{flex:1;position:relative;min-width:0;border-radius:8px;overflow:hidden;background:#0001;-webkit-touch-callout:none;user-select:none}
+.pt img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pt .cap{position:absolute;left:0;right:0;bottom:0;padding:8px 4px;background:#000b;color:#fff;font-size:.85rem;text-align:center;opacity:0;transition:.2s;pointer-events:none}.pt.show .cap{opacity:1}
+.gi{margin:12px 0}.gi img{width:100%;border-radius:16px;display:block}.gr{display:flex;gap:8px;align-items:center;margin-top:6px}.gr input{margin:0}
+
+.pt .fsb,#fv .fsb{position:absolute;top:8px;right:8px;width:42px;height:42px;border-radius:50%;border:0;background:#000a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer}
+.pt .fsb{opacity:0;pointer-events:none;transition:.2s}.pt.show .fsb{opacity:1;pointer-events:auto}
+#fv{position:fixed;inset:0;z-index:40;background:#000;display:none;align-items:center;justify-content:center}#fv.open{display:flex}
+#fv img{max-width:100%;max-height:100%;object-fit:contain}#fvc{position:absolute;left:0;right:0;bottom:0;padding:12px;background:#000a;color:#fff;text-align:center}
+#fv .fsb{top:calc(env(safe-area-inset-top,0px) + 10px)}
 </style></head><body>
 <header><h1>Ideen gegen Langeweile</h1><p>Dreh am Glücksrad, wenn du dich nicht entscheiden kannst, oder such dir unten selbst eine Zahl aus.</p>
-<div class="pw"><div class="pin">🔻</div><div class="wh" id="w"></div></div><br><button class="btn" onclick="spin()">Drehen!</button></header>
+<div class="pw"><div class="pin">🔻</div><div class="wh" id="w"></div></div><br><button class="btn" onclick="spin()">Drehen!</button><br><button class="btn" onclick="fc()">📸 Fotosammlung</button></header>
 <nav id="nav"></nav><div class="bar" id="ft"></div><main id="m"></main>
 <main id="fwh" style="text-align:center"><h2 style="justify-content:center">🎡 Mein eigenes Glücksrad</h2><p style="color:var(--mut)">Schreib deine Möglichkeiten rein, zum Beispiel fünf Häkelideen, und lass das Rad entscheiden. Wenn du die Seite schließt, ist es wieder leer, außer du speicherst es.</p><input id="fi" placeholder="Möglichkeit eintippen …" maxlength="60" onkeydown="if(event.key=='Enter')fa()" style="max-width:420px"><br><button class="btn" onclick="fa()">➕ Hinzufügen</button><div id="fo"></div></main><footer>♡ made with love ♡</footer>
-<div id="wr" onclick="if(event.target===this)cl()"><div class="modal" id="md"></div></div>
+<div id="pc"><div class="ph-h"><b>📸 Fotosammlung</b><button class="btn x" onclick="$('pc').classList.remove('open')">Schließen</button></div><div id="pg"></div></div><div id="fv"><img id="fvi" alt=""><div id="fvc"></div><button class="fsb" onclick="$('fv').classList.remove('open')" title="Verkleinern"><svg class="dd" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button></div><div id="wr" onclick="if(event.target===this)cl()"><div class="modal" id="md"></div></div>
 <script>
 // ✏️ Ideen: [Text, Emoji, Optionen]. Optionen: i = Inspo-Pinnwand, p = Pinterest-Suche, y = [[Hover-Name, YouTube-Suche]], l = [[Name, Link]], w = Glücksrad (col, doku, land, rez, fru, list, res)
 const B='https://de.pinterest.com/annikastrehlke/lena/';
@@ -116,7 +138,7 @@ function spin(){turn(w,CATS.length,i=>{const l=ALL.filter(x=>x.cat===CATS[i].n);
 for(let i=0;i<12;i++){const f=document.createElement('div');f.className='fl';f.textContent=['🤎','🌸','🍂','🤍','🎀'][i%5];f.style.left=Math.random()*100+'vw';f.style.animationDuration=16+Math.random()*20+'s';f.style.animationDelay=-Math.random()*30+'s';document.body.appendChild(f)}
 
 // ===== Profile, Favoriten, Erledigt, Filter, eigene Ideen =====
-const BI=ALL.slice(),$=id=>document.getElementById(id);let U=null,ST=null,CS=[],curF='',fm='',fw='',first=1,WK='';
+const BI=ALL.slice(),$=id=>document.getElementById(id);let U=null,ST=null,CS=[],curF='',fm='',fw='',first=1,WK='',PH=[],DB=null,ff=0;const FK=["Ein Armband knüpfen – aus Perlen oder Wolle", "Eine Bibelstelle lesen und Bibel-Art dazu gestalten", "Wolken fotografieren, Figuren darin entdecken und nachmalen", "Ein Visionboard gestalten – für 1 Jahr, 6 oder 2 Monate", "Ein Gedicht schreiben", "Eine neue Frisur ausprobieren", "Einen Brief an dein Zukunfts-Ich schreiben", "Einen Sonnenuntergang genießen", "Draußen ein Buch lesen", "Eine Bucket List schreiben", "Eine 30-Tage-Challenge starten: Was möchte ich erreichen?", "Eine Lieblingsbibelstelle lesen", "Eis essen gehen", "Spaziergang ohne Ziel", "Foto Colour Hunting", "Geh an einen unbekannten Ort oder dorthin, wo du schon lange hinwolltest", "Fahrradtour", "Yoga oder Pilates", "Workout", "Einen Tanz lernen", "Eine Choreo zu deinem Lieblingslied entwickeln", "Fahre mit der Bahn irgendwohin, steig an einer zufälligen Haltestelle aus und erkunde die Gegend", "Etwas über ein Land lernen – Regionen, Städte, Wetter, Sprache, Kultur, Essen, Sehenswürdigkeiten", "Begriffe in Gebärdensprache lernen", "Eine Doku zu einem Thema schauen", "Lerne 10 unnötige oder lustige Side Facts", "Hinterfrage alles, was du siehst, und wie es funktioniert – schreib es auf", "Recherchiere ein oder mehrere Themen von deiner Liste", "Such dir eine interessante Person heraus und recherchiere über sie", "Lerne 10 neue Wörter auf Spanisch", "Ein Rezept aus einem anderen Land kochen", "Das Rezept backen, das schon lange auf deiner Liste steht", "Frühstück wie in einem anderen Land", "Die Galerie ausmisten", "Eine Limonade selber machen"],FKN="Fink's";function isFk(a){return a.cu?!!a.fk:FK.includes(a.t)}
 const DF=()=>({fav:[],done:[],topics:[],cats:[],ideas:[],wheels:{}}),K=n=>'ideen:'+n.trim().toLowerCase();
 const ld=n=>{try{return JSON.parse(localStorage.getItem(K(n)))}catch(e){return null}};
 function save(){if(!U)return;try{localStorage.setItem(K(U),JSON.stringify(ST))}catch(e){}}
@@ -126,26 +148,26 @@ const ENG=/Fahrrad|Tanz|Choreo|Workout|Yoga|Spaziergang|Colour|Eis|Bahn|unbekann
 const id=a=>a.u||a.t,isF=a=>ST.fav.includes(id(a));
 const mo=a=>a.cu?(a.m?[a.m]:MO.map(x=>x[0])):[ENG.test(a.t)?'Energie':'Ruhig'].concat(a.cat=='Kreativ'?['Kreativ']:[],a.cat=='Lernen & Entdecken'?['Neugierig']:[]);
 const wf=a=>a.cu?(a.wx=='Beides'?['Sonne','Regen']:[a.wx]):BOTH.test(a.t)?['Sonne','Regen']:OUT.test(a.t)?['Sonne']:['Regen'];
-function build(){ALL.length=0;let k=0;CS.forEach(c=>BI.filter(a=>a.cat==c.n).concat(ST.ideas.filter(x=>x.cat==c.n).map(x=>({t:x.t,e:'✨',o:{l:x.l||[]},c:c.c,cat:c.n,ce:c.e,u:x.id,m:x.m,wx:x.wx,cu:1}))).forEach(a=>ALL.push(Object.assign({},a,{n:++k}))))}
+function build(){ALL.length=0;let k=0;CS.forEach(c=>BI.filter(a=>a.cat==c.n).concat(ST.ideas.filter(x=>x.cat==c.n).map(x=>({t:x.t,e:'✨',o:{l:x.l||[]},c:c.c,cat:c.n,ce:c.e,u:x.id,m:x.m,wx:x.wx,fk:x.fk,cu:1}))).forEach(a=>ALL.push(Object.assign({},a,{n:++k}))))}
 function mt(el,it,cols){const n=it.length,f=n<=6?.055:n<=12?.045:.036;el.style.background='conic-gradient('+it.map((_,i)=>`${cols[i%cols.length]} ${i*100/n}% ${(i+1)*100/n}%`).join(',')+')';el.style.setProperty('--f',f);el.innerHTML=it.map((t,i)=>`<span style="width:calc(var(--s)*.38);transform-origin:0 0;${(i+.5)*360/n>180?`justify-content:flex-end;transform:rotate(${(i+.5)*360/n+90}deg) translateX(calc(var(--s)*-.48))`:`justify-content:flex-start;transform:rotate(${(i+.5)*360/n-90}deg) translateX(calc(var(--s)*.1))`}"><b style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">${t}</b></span>`).join('');el._r=0;el._b=0}
 function render(){
 CS=CATS.concat(ST.cats.map((c,i)=>({n:c.n,c:PAL[(i+2)%PAL.length],e:DS})));build();
-const vis=a=>(!fm||mo(a).includes(fm))&&(!fw||wf(a).includes(fw));
+const vis=a=>(!fm||mo(a).includes(fm))&&(!fw||wf(a).includes(fw))&&(!ff||isFk(a));
 
 const chip=(x,k)=>`<button class="chip${(k=='fm'?fm:fw)==x[0]?' on':''}" onclick="sf('${k}','${x[0]}')">${x[1]}</button>`;
-$('ft').innerHTML='<span>Stimmung:</span>'+MO.map(x=>chip(x,'fm')).join('')+'<span>Wetter:</span>'+WE.map(x=>chip(x,'fw')).join('')+'<div style="flex-basis:100%;height:4px"></div><button class="btn" onclick="ne()">➕ Eigene Idee</button>';
+$('ft').innerHTML='<span>Stimmung:</span>'+MO.map(x=>chip(x,'fm')).join('')+'<span>Wetter:</span>'+WE.map(x=>chip(x,'fw')).join('')+'<div style="flex-basis:100%;height:4px"></div><button class="chip'+(ff?' on':'')+'" onclick="sf(\'ff\')">'+FKN+'</button><div style="flex-basis:100%;height:4px"></div><button class="btn" onclick="ne()">➕ Eigene Idee</button>';
 nav.innerHTML=`<button data-f="" class="${curF?'':'on'}">Alle</button><button data-f="♥" class="${curF=='♥'?'on':''}" style="--c:#c4838b">❤️ Favoriten</button>`+CS.map(c=>`<button data-f="${c.n}" class="${curF==c.n?'on':''}" style="--c:${c.c}">${c.e} ${c.n}</button>`).join('');
-const card=a=>`<div class="card${first?'':' in'}${ST.done.includes(id(a))?' dn':''}" style="--c:${a.c}" onclick="op(${a.n})"><span class="hrt" onclick="event.stopPropagation();tf(${a.n})">${isF(a)?'♥':'♡'}</span>${a.n}</div>`;
+const card=a=>{const q=phs(a);return `<div class="card${first?'':' in'}${ST.done.includes(id(a))?' dn':''}${q.length?' ph':''}" style="--c:${a.c}" onclick="op(${a.n})">${q.length?`<div class="cl c${Math.min(q.length,4)}">${q.slice(-4).map(p=>`<img src="${p.d}" alt="">`).join('')}</div>`:''}<span class="hrt" onclick="event.stopPropagation();tf(${a.n})">${isF(a)?'♥':'♡'}</span><b class="nm">${a.n}</b></div>`};
 const grid=(l,t)=>l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<p style="color:var(--mut)">${t}</p>`;
 let h='';
 if(curF==''||curF=='♥')h+=`<section><h2>❤️ Favoriten</h2>${grid(ALL.filter(a=>isF(a)&&vis(a)),'Tippe oben rechts bei einer Zahl auf ♡, dann erscheint sie hier.')}</section>`;
 if(curF!='♥')CS.forEach(c=>{if(curF&&curF!=c.n)return;h+=`<section><h2>${c.e} ${c.n}</h2>${grid(ALL.filter(a=>a.cat==c.n&&vis(a)),'Hier passt gerade nichts zu deinem Filter.')}</section>`});
 m.innerHTML=h;const wk=CS.map(c=>c.n).join('|');if(wk!=WK){WK=wk;w.style.transition='none';w.style.transform='';mk(w,CS.map(c=>c.e),CS.map(c=>c.c),.1,.34);void w.offsetWidth;w.style.transition=''}if(first){m.querySelectorAll('.card').forEach(c=>io.observe(c));first=0}}
 nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;curF=b.dataset.f;render();scrollTo({top:nav.offsetTop-5,behavior:'smooth'})};
-function sf(k,v){if(k=='fm')fm=fm==v?'':v;else fw=fw==v?'':v;render()}
+function sf(k,v){if(k=='fm')fm=fm==v?'':v;else if(k=='ff')ff=ff?0:1;else fw=fw==v?'':v;render()}
 function tf(n){const i=id(ALL[n-1]),x=ST.fav.indexOf(i);x<0?ST.fav.push(i):ST.fav.splice(x,1);save();render()}
 function td(n){const i=id(ALL[n-1]),x=ST.done.indexOf(i);x<0?ST.done.push(i):ST.done.splice(x,1);save();render();op(n)}
-function del(n){if(!confirm('Idee wirklich löschen?'))return;const u=ALL[n-1].u;ST.ideas=ST.ideas.filter(x=>x.id!=u);ST.fav=ST.fav.filter(x=>x!=u);ST.done=ST.done.filter(x=>x!=u);delete ST.wheels[u];save();cl();render()}
+function del(n){if(!confirm('Idee wirklich löschen?'))return;const u=ALL[n-1].u;ST.ideas=ST.ideas.filter(x=>x.id!=u);ST.fav=ST.fav.filter(x=>x!=u);ST.done=ST.done.filter(x=>x!=u);delete ST.wheels[u];PH=PH.filter(p=>{if(p.idea==u)tx('readwrite',s=>s.delete(p.id));return p.idea!=u});save();cl();render()}
 const _op=op;op=function(n){_op(n);const a=ALL[n-1],wo=ST.wheels[id(a)];let W='';
 if(wo)W=`<ol class="tl">${wo.map((t,i)=>`<li>${t} <span class="pk" onclick="wd(${n},${i})">✕</span></li>`).join('')}</ol><input id="wi" placeholder="Weitere Möglichkeit …" maxlength="60" onkeydown="if(event.key=='Enter')wa(${n})"><button class="btn x" onclick="wa(${n})">➕ Hinzufügen</button>`+(wo.length>1?`<br><div class="pw"><div class="pin">🔻</div><div class="wh big" id="cw"></div></div><br><button class="btn" onclick="ws(${n})">Drehen!</button><div id="cr"></div>`:'');
 md.querySelector('.btn.x').insertAdjacentHTML('beforebegin',W+`<br><button class="btn" onclick="td(${n})">${ST.done.includes(id(a))?'↩️ Doch nicht erledigt':'✅ Erledigt'}</button><button class="btn" onclick="tf(${n});op(${n})">${isF(a)?'♥ Favorit':'♡ Favorit'}</button>${a.cu?`<button class="btn x" onclick="del(${n})">🗑️ Löschen</button>`:''}`);
@@ -156,11 +178,11 @@ function wd(n,i){const x=wq(n);x.splice(i,1);if(!x.length)delete ST.wheels[id(AL
 function ws(n){const x=wq(n);turn($('cw'),x.length,i=>$('cr').innerHTML='<h3>'+x[i]+'</h3>')}
 spin=function(){turn(w,CS.length,i=>{const l=ALL.filter(x=>x.cat==CS[i].n);if(l.length)op(l[Math.floor(Math.random()*l.length)].n)})};
 function ne(){md.style.setProperty('--c','#9a6f55');const o=l=>l.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
-md.innerHTML=`<h3>➕ Eigene Idee</h3><input id="nt" placeholder="Deine Idee …" maxlength="150"><div class="lb">Kategorie</div><select id="nc" onchange="$('nn').style.display=this.value=='+'?'block':'none'">${CS.map(c=>`<option>${c.n}</option>`).join('')}<option value="+">➕ Neue Kategorie …</option></select><input id="nn" placeholder="Name der neuen Kategorie" maxlength="25" style="display:none"><div class="lb">Stimmung</div><select id="nm">${o(MO)}</select><div class="lb">Wetter</div><select id="nw">${o(WE)}<option value="Beides">🌤️ Egal</option></select><div class="lb">Links (optional), pro Zeile: Name | https://…</div><textarea id="nl" rows="3"></textarea><div id="er" style="color:#c85a54"></div><button class="btn" onclick="sn()">Speichern</button><button class="btn x" onclick="cl()">Abbrechen</button>`;wr.classList.add('open')}
+md.innerHTML=`<h3>➕ Eigene Idee</h3><input id="nt" placeholder="Deine Idee …" maxlength="150"><div class="lb">Kategorie</div><select id="nc" onchange="$('nn').style.display=this.value=='+'?'block':'none'">${CS.map(c=>`<option>${c.n}</option>`).join('')}<option value="+">➕ Neue Kategorie …</option></select><input id="nn" placeholder="Name der neuen Kategorie" maxlength="25" style="display:none"><div class="lb">Stimmung</div><select id="nm">${o(MO)}</select><div class="lb">Wetter</div><select id="nw">${o(WE)}<option value="Beides">🌤️ Egal</option></select><label class="lb" style="display:flex;gap:8px;align-items:center;font-size:1rem"><input type="checkbox" id="nf" style="width:auto;margin:0"> ${FKN}</label><div class="lb">Links (optional), pro Zeile: Name | https://…</div><textarea id="nl" rows="3"></textarea><div id="er" style="color:#c85a54"></div><button class="btn" onclick="sn()">Speichern</button><button class="btn x" onclick="cl()">Abbrechen</button>`;wr.classList.add('open')}
 function sn(){const er=$('er'),t=$('nt').value.trim();let c=$('nc').value;if(!t)return er.textContent='Bitte gib eine Idee ein.';
 if(c=='+'){c=$('nn').value.replace(/[<>"&']/g,'').trim();if(!c)return er.textContent='Bitte gib einen Namen für die Kategorie ein.';if(CS.some(x=>x.n.toLowerCase()==c.toLowerCase()))return er.textContent='Diese Kategorie gibt es schon.';ST.cats.push({n:c})}
 const l=[];$('nl').value.split('\n').forEach(s=>{s=s.trim();if(!s)return;const p=s.split('|'),u=p.pop().trim().replace(/["'<>\s]/g,'');if(/^https?:\/\//i.test(u))l.push(['🔗 '+esc(p.join('|').trim()||'Link'),u])});
-ST.ideas.push({id:'u'+Date.now(),t:esc(t),cat:c,m:$('nm').value,wx:$('nw').value,l});save();cl();render()}
+ST.ideas.push({id:'u'+Date.now(),t:esc(t),cat:c,m:$('nm').value,wx:$('nw').value,fk:$('nf').checked,l});save();cl();render()}
 let FW=[];
 function fr(){const n=FW.length;$('fo').innerHTML=(n?`<ol class="tl" style="display:inline-block;text-align:left">${FW.map((x,i)=>`<li>${x} <span class="pk" onclick="fx(${i})">✕</span></li>`).join('')}</ol>`:'')+(n>1?`<br><div class="pw"><div class="pin">🔻</div><div class="wh" id="fwl" style="--s:min(90vw,380px)"></div></div><br><button class="btn" onclick="fs()">Drehen!</button><button class="btn x" onclick="fv()">💾 Speichern</button><button class="btn x" onclick="FW=[];fr()">Leeren</button><div id="fres"></div>`:n?'<p style="color:var(--mut)">Trag mindestens zwei Möglichkeiten ein.</p>':'');if(n>1)mt($('fwl'),FW,PAL)}
 function fa(){const v=$('fi').value.trim();if(v&&FW.length<30){FW.push(esc(v));$('fi').value='';fr()}$('fi').focus()}
@@ -173,4 +195,27 @@ const t=$('nt').value.trim();let c=$('nc').value;if(!t)return er.textContent='Bi
 if(c=='+'){c=$('nn').value.replace(/[<>"&']/g,'').trim();if(!c)return er.textContent='Bitte gib einen Namen für die Kategorie ein.';if(CS.some(x=>x.n.toLowerCase()==c.toLowerCase()))return er.textContent='Diese Kategorie gibt es schon.';ST.cats.push({n:c})}
 const nid='u'+Date.now();ST.ideas.push({id:nid,t:esc(t),cat:c,m:'',wx:'Beides',l:[]});ST.wheels[nid]=FW.slice();save();cl();render()}
 let LL=null;try{LL=localStorage.getItem('ideen:last')}catch(e){}U=LL&&ld(LL)?LL:'ich';ST=Object.assign(DF(),ld(U)||{});ST.ideas.forEach(x=>{if(x.wo){ST.wheels[x.id]=x.wo;delete x.wo}});TOP=ST.topics;render();fr();
+
+// ===== Fotos (IndexedDB) =====
+function bd(a,b){return a.date<b.date?-1:a.date>b.date?1:a.id<b.id?-1:1}
+function phs(a){return PH.filter(p=>p.idea==id(a)).sort(bd)}
+function fd(d){return d.split('-').reverse().join('.')}
+function idb(){return new Promise(r=>{try{const q=indexedDB.open('ideen-fotos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
+function tx(m,f){if(!DB)return;try{f(DB.transaction('p',m).objectStore('p'))}catch(e){}}
+function cmp(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.75))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
+async function ap(n,files,g){const a=ALL[n-1];for(const f of [...files]){const d=await cmp(f);if(!d)continue;const p={id:'p'+Date.now()+Math.random().toString(36).slice(2,6),idea:id(a),date:new Date().toLocaleDateString('sv-SE'),d};PH.push(p);tx('readwrite',s=>s.put(p))}render();g?gal(n):op(n)}
+function gal(n){const a=ALL[n-1],l=phs(a);md.style.setProperty('--c',a.c);
+md.innerHTML=`<div class="n">${a.n}</div><h3>${a.t}</h3>${DB?'':'<p style="color:#c85a54;font-size:.85rem">Fotos können in diesem Browser nicht dauerhaft gespeichert werden.</p>'}${l.map(p=>`<div class="gi"><img src="${p.d}" alt=""><div class="gr"><input type="date" value="${p.date}" onchange="sd('${p.id}',this.value)"><button class="btn x" onclick="dp('${p.id}',${n})">🗑️</button></div></div>`).join('')||'<p style="color:var(--mut)">Noch keine Fotos.</p>'}<br><label class="btn">📷 Foto hinzufügen<input type="file" accept="image/*" multiple hidden onchange="ap(${n},this.files,1)"></label><button class="btn x" onclick="op(${n})">Zurück</button>`;wr.classList.add('open')}
+function sd(i,v){const p=PH.find(x=>x.id==i);if(!p||!v)return;p.date=v;tx('readwrite',s=>s.put(p));render()}
+function dp(i,n){if(!confirm('Foto löschen?'))return;PH=PH.filter(p=>p.id!=i);tx('readwrite',s=>s.delete(i));render();phs(ALL[n-1]).length?gal(n):op(n)}
+const _op2=op;op=function(n){_op2(n);const q=phs(ALL[n-1]);md.insertAdjacentHTML('afterbegin',`<label class="cam" title="Foto hinzufügen">📷<input type="file" accept="image/*" multiple hidden onchange="ap(${n},this.files)"></label>${q.length?`<span class="gal" onclick="gal(${n})" title="Fotos ansehen">🖼️</span>`:''}`)};
+function lp(el,on){clearTimeout(el._t);if(on){clearTimeout(el._h);el._h=0;el._t=setTimeout(()=>el.classList.add('show'),450)}else if(el.classList.contains('show')&&!el._h){el._h=setTimeout(()=>{el.classList.remove('show');el._h=0},4000)}}
+function fz(b){const t=b.closest('.pt');$('fvi').src=t.querySelector('img').src;$('fvc').textContent=t.querySelector('.cap').textContent;$('fv').classList.add('open')}
+function fc(){const box=$('pc'),pg=$('pg');box.classList.add('open');const L=PH.slice().sort(bd).filter(p=>ALL.some(a=>id(a)==p.idea)),N=L.length;
+if(!N){pg.innerHTML='<p style="color:var(--mut);text-align:center;margin:auto">Noch keine Fotos. Füge bei einer Idee mit 📷 dein erstes Foto hinzu.</p>';return}
+const W=pg.clientWidth||300,H=pg.clientHeight||500,R=Math.min(N,Math.max(1,Math.round(Math.sqrt(N*H/W)))),b=Math.floor(N/R);let k=0,h='';
+for(let r=0;r<R;r++){const c=b+(r<N%R?1:0);h+='<div class="pr">';for(let j=0;j<c;j++){const p=L[k++],nr=ALL.findIndex(a=>id(a)==p.idea)+1;h+=`<div class="pt" oncontextmenu="return false" onpointerdown="lp(this,1)" onpointerup="lp(this,0)" onpointerleave="lp(this,0)" onpointercancel="lp(this,0)"><img src="${p.d}" alt=""><div class="cap">Nr. ${nr} · ${fd(p.date)}</div><button class="fsb" onpointerdown="event.stopPropagation()" onclick="fz(this)" title="Vollbild"><svg class="dd" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>`}h+='</div>'}
+pg.innerHTML=h}
+addEventListener('resize',()=>{if($('pc').classList.contains('open'))fc()});
+idb().then(d=>{DB=d;if(!d)return;const q=d.transaction('p').objectStore('p').getAll();q.onsuccess=()=>{PH=q.result;render()}});
 </script></body></html>
